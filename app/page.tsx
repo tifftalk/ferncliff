@@ -23,7 +23,7 @@ export default function Home() {
         <section className="stack" style={{ gap: 20 }}>
           <div className="stack" style={{ gap: 8 }}>
             <h1>The Ferncliff house</h1>
-            <p className="muted" style={{ fontSize: 17 }}>Family only. Pick your days below. It costs nothing.</p>
+            <p className="muted" style={{ fontSize: 17 }}>Ferncliff is for family. Reserve below.</p>
           </div>
           <Gallery photos={photos()} />
         </section>
