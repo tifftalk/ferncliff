@@ -1,18 +1,27 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function Login() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const submit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const signIn = async (password: string) => {
     setBusy(true); setError('');
     const res = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password }) });
     if (res.ok) { window.location.href = '/'; return; }
     setError((await res.json().catch(() => ({}))).error || 'Something went wrong. Try again.');
     setBusy(false);
   };
+  const submit = (e: React.FormEvent) => { e.preventDefault(); signIn(password); };
+  // A shared link like /login#the-password signs in by itself. The part after # never reaches the server or its logs.
+  useEffect(() => {
+    let fromLink = window.location.hash.slice(1);
+    try { fromLink = decodeURIComponent(fromLink); } catch {}
+    if (!fromLink) return;
+    window.history.replaceState(null, '', window.location.pathname);
+    setPassword(fromLink);
+    signIn(fromLink);
+  }, []);
   return (
     <div className="center">
       <form onSubmit={submit} className="card stack" style={{ width: '100%', maxWidth: 400, padding: 32, gap: 20 }}>

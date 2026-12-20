@@ -3,6 +3,7 @@ import { promises as fs } from 'fs';
 import path from 'path';
 import { isIso, nights, shift } from './dates';
 import { isAdmin, isFamily } from './family';
+import { notify } from './notify';
 
 export type Booking = { id: string; who: string; from: string; to: string; note?: string };
 
@@ -47,8 +48,10 @@ export async function create(input: { who?: unknown; from?: unknown; to?: unknow
   const error = problem(list, input.from, input.to);
   if (error) return fail(409, error);
   const note = typeof input.note === 'string' ? input.note.trim().slice(0, 200) : '';
-  list.push({ id: crypto.randomUUID(), who: input.who, from: input.from as string, to: input.to as string, ...(note ? { note } : {}) });
+  const booking: Booking = { id: crypto.randomUUID(), who: input.who, from: input.from as string, to: input.to as string, ...(note ? { note } : {}) };
+  list.push(booking);
   await save(list);
+  await notify('booked', booking, booking.who);
   return { ok: true, bookings: list };
 }
 
@@ -66,9 +69,11 @@ export async function change(id: string, input: { as?: unknown; from?: unknown; 
   if ('ok' in booking) return booking;
   const error = problem(list, input.from, input.to, id);
   if (error) return fail(409, error);
+  const before = { ...booking };
   booking.from = input.from as string;
   booking.to = input.to as string;
   await save(list);
+  await notify('changed', booking, input.as as string, before);
   return { ok: true, bookings: list };
 }
 
@@ -78,5 +83,6 @@ export async function cancel(id: string, as: unknown): Promise<Result> {
   if ('ok' in booking) return booking;
   const rest = list.filter((b) => b.id !== id);
   await save(rest);
+  await notify('cancelled', booking, as as string);
   return { ok: true, bookings: rest };
 }

@@ -3,7 +3,22 @@
 export const FAMILY: { name: string; admin?: boolean }[] = [
   { name: 'Andy', admin: true },
   { name: 'Kristin', admin: true },
-  // Add the rest of the family here, one per line: { name: 'Grandma' },
+  { name: 'Patty & Dan' },
+  { name: 'Gail' },
+  { name: 'Lee' },
+  { name: 'Dei' },
+  { name: 'Claire' },
+  { name: 'Allie & Sam' },
+  { name: 'Joanne & Bruno' },
+  { name: 'Tim & Sydney' },
+  { name: 'Chris & Kevin' },
+  { name: 'Leesa & Dave' },
+  { name: 'Sara' },
+  { name: 'Lizzy' },
+  { name: 'Emily' },
+  { name: 'Sam & Rory' },
+  { name: 'Larry & Val' },
+  // Add more people here, one per line: { name: 'Grandma' },
 ];
 
 export const isFamily = (name: string) => FAMILY.some((p) => p.name === name);

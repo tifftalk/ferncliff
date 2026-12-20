@@ -21,6 +21,7 @@ Family booking site for the house: photo gallery, shared calendar, free reservat
 - One shared password signs a device in for a year.
 - People pick their name from the family list when booking. This is an honor system: the name is not verified.
 - A stay can be changed or cancelled by the person it belongs to, or by an admin.
+- When a stay is booked, changed or cancelled, an email goes to `NOTIFY_EMAIL` through Resend. Without `RESEND_API_KEY` and `NOTIFY_EMAIL` no email is sent.
 - One empty buffer day is kept before and after every stay.
 
 ## Run locally
