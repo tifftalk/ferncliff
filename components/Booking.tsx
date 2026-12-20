@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { iso, MONTHS, nice, nights, shift } from '@/lib/dates';
+import NamePicker from './NamePicker';
 
 type Booking = { id: string; who: string; from: string; to: string; note?: string };
 type Person = { name: string; admin?: boolean };
@@ -128,8 +129,7 @@ export default function Booking({ family }: { family: Person[] }) {
             <h3>{editing ? `Changing ${editing.who}'s stay` : 'Your reservation'}</h3>
             <div className="stack tight">
               <label htmlFor="who">Who is booking?</label>
-              <input id="who" className="field" list="family" autoComplete="off" placeholder="Start typing your name" value={who} onChange={(e) => setWho(e.target.value)} />
-              <datalist id="family">{family.map((p) => <option key={p.name} value={p.name} />)}</datalist>
+              <NamePicker id="who" names={family.map((p) => p.name)} value={who} onChange={setWho} />
               <span className="muted" style={{ fontSize: 12 }}>{who.trim() && !me ? 'Pick a name from the list. Not on it? Ask Andy or Kristin.' : 'Remembered on this device for next time.'}</span>
             </div>
             {!hasRange && <p className="muted" style={{ fontSize: 15, lineHeight: 1.5 }}>{start ? `Arriving ${nice(start)}. Now tap the day you leave.` : 'No days picked yet. Tap an open day on the calendar to start.'}</p>}

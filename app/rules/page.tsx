@@ -10,8 +10,9 @@ const RULES = [
   ['Leftovers become family property when you leave.', 'If you wanted that lasagna, you should have taken it.'],
   ['Leave one thing better than you found it.', 'A fluffed pillow counts. So does a fixed drawer.'],
   ['Bring back one good story.', 'It gets told at the next family dinner, with or without you.'],
+  ['Photos of any bugs, skinks, salamanders or snakes you find must be sent to Wes within 12 hours.', 'Blurry counts. Not sending one does not.'],
 ];
-const REAL = ['Strip the beds and start the wash before you go.', 'Take the trash and recycling out.', 'Lock up and text the family thread when you leave.'];
+const REAL = ['Leave linens washed when you leave, please.', 'Take the trash and recycling out.', 'Lock up and text the family thread when you leave.'];
 
 export default function Rules() {
   return (

@@ -20,6 +20,12 @@ button, input, textarea { font: inherit; } button { cursor: pointer; } button:di
 .field { height: 48px; width: 100%; padding: 0 14px; border: 1px solid var(--edge); border-radius: 10px; font-size: 16px; background: #fff; }
 textarea.field { height: auto; padding: 10px 14px; resize: vertical; }
 label { font-size: 13px; font-weight: 600; }
+.combo { position: relative; } .combo .field { padding-right: 40px; text-overflow: ellipsis; }
+.combo .caret { position: absolute; right: 14px; top: 15px; color: var(--muted); pointer-events: none; }
+.options { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; right: 0; margin: 0; padding: 6px; list-style: none; max-height: 264px; overflow-y: auto; overscroll-behavior: contain; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 28px rgba(24, 36, 28, 0.14), 0 2px 6px rgba(24, 36, 28, 0.06); }
+.options li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 8px; font-size: 15px; cursor: pointer; }
+.options li.active { background: var(--rest); } .options li[aria-selected="true"] { font-weight: 600; color: var(--fern); }
+.options li.none { min-height: 0; padding: 10px 12px; color: var(--muted); font-size: 14px; line-height: 1.45; cursor: default; }
 .alert { padding: 12px; border-radius: 10px; background: #FBE9E4; color: #7A2413; font-size: 14px; line-height: 1.45; }
 .ok { padding: 12px; border-radius: 10px; background: #FCF3D3; color: #4D3B05; font-size: 14px; line-height: 1.45; }
 /* gallery */
